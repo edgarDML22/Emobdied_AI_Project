@@ -41,7 +41,9 @@ def obtener_memoria_proceso():
 def dibujar_texto_con_borde(img, texto, posicion, fuente=cv2.FONT_HERSHEY_SIMPLEX, escala=0.4, color=(0, 255, 255), grosor=1):
     """Dibuja texto con un borde negro fino para que sea legible y discreto sin cajas sólidas."""
     x, y = posicion
-    cv2.putText(img, texto, (x, y), fuente, escala, (0, 0, 0), grosor + 1, cv2.LINE_AA)
+    # Borde con copias desplazadas 1 px y el mismo grosor (un grosor mayor desfasa las letras)
+    for dx, dy in ((-1, -1), (-1, 1), (1, -1), (1, 1), (-1, 0), (1, 0), (0, -1), (0, 1)):
+        cv2.putText(img, texto, (x + dx, y + dy), fuente, escala, (0, 0, 0), grosor, cv2.LINE_AA)
     cv2.putText(img, texto, (x, y), fuente, escala, color, grosor, cv2.LINE_AA)
 
 

@@ -10,7 +10,7 @@ def descargar_modelo_si_no_existe(ruta_modelo, url):
     """Descarga el modelo desde la URL dada si no se encuentra localmente."""
     if not os.path.exists(ruta_modelo):
         print(f"Modelo '{ruta_modelo}' no encontrado.")
-        print("Iniciando descarga automática desde OpenCV Zoo (puede tardar unos segundos)...")
+        print("Iniciando descarga automática (puede tardar unos segundos)...")
         try:
             urllib.request.urlretrieve(url, ruta_modelo)
             print(f"¡Descarga de '{ruta_modelo}' completada con éxito!")
